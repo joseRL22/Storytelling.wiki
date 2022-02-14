@@ -37,9 +37,13 @@ andes_TRM:
 
 
 Con este sistema lo que se busco fue darle orden y facilidad de entendimiento al proceso de cambios y ajustes que se puedan presentar a futuro con el ingreso de nuevos datos, sacrificando velocidad en la actualización.
+
 Después de tener completas todas las tables se procede con la ayuda de MySQL a organizar los datos para posteriormente cargarlos en la herramienta de visualización:
+
 ETL correspondiente:
+
 DROP TABLE IF EXISTS salariosV0;
+
 CREATE TABLE salariosV0
 SELECT
 *
@@ -48,6 +52,7 @@ salary
 WHERE moneda<>"Other";
 
 DROP TABLE IF EXISTS salariosVF;
+
 CREATE TABLE salariosVF
 SELECT
 salariosV0.fechaDatos,
@@ -77,7 +82,9 @@ LEFT JOIN andes_TRM ON salariosV0.moneda=andes_TRM.moneda;
 DELETE FROM salariosVF
 WHERE salariosVF.pais="Error";
 
+
 Finalmente se procede a sincronizar los datos con Google Data Studio y listo nuestro tablero queda actualizado.
+
 Nota: En Google Data Studio se creo el campo que suma el salario con las compensaciones.
 
 
